@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "description": "Demo capability registry. Replace this file with your own domain — the loader, plan schema and estimator adapt automatically."
+  },
+  "global_rules": [
+    "AGENT SANDBOX: the agent may only plan over capabilities registered in this file, referenced by id.",
+    "Prices come exclusively from cost_rule — the model never computes or states a cost as truth.",
+    "Plans execute under the caller's credentials, never a service account.",
+    "A capability is plannable only while its dispatchable flag is true and its lifecycle allows it."
+  ],
+  "capabilities": [
+    {
+      "id": "weather_lookup",
+      "label": "Weather lookup",
+      "description": "Current conditions and short-range forecast for a named location.",
+      "params_hint": "location (city name or lat,long), days (1-7)",
+      "cost_rule": { "unit": "per_call", "credits": 1 },
+      "dispatchable": true,
+      "lifecycle": "stable",
+      "retention": "none"
+    },
+    {
+      "id": "web_search",
+      "label": "Web search",
+      "description": "Keyword search over the public web, returning ranked result snippets.",
+      "params_hint": "query (free text), site (optional domain filter)",
+      "cost_rule": { "unit": "per_result", "credits": 2 },
+      "dispatchable": true,
+      "lifecycle": "stable",
+      "retention": "session"
+    },
+    {
+      "id": "sentiment_sample",
+      "label": "Sentiment sample",
+      "description": "Aggregate sentiment over a sample of public posts matching a topic. Aggregates only, never individual authors.",
+      "params_hint": "topic (free text), sampleWindowDays (1-30)",
+      "cost_rule": { "unit": "per_result", "credits": 3 },
+      "dispatchable": true,
+      "lifecycle": "beta",
+      "retention": "30d"
+    },
+    {
+      "id": "unit_convert",
+      "label": "Unit conversion",
+      "description": "Deterministic conversion between measurement units.",
+      "params_hint": "value (number), from (unit), to (unit)",
+      "cost_rule": { "unit": "per_call", "credits": 0 },
+      "dispatchable": true,
+      "lifecycle": "stable",
+      "retention": "none"
+    },
+    {
+      "id": "report_export",
+      "label": "Report export",
+      "description": "Compile prior step results into a downloadable report. Registered for governance review but not yet wired to an executor — proves the planner tool schema narrows to dispatchable ids only.",
+      "params_hint": "title (free text), format (summary|full)",
+      "cost_rule": { "unit": "per_call", "credits": 10 },
+      "dispatchable": false,
+      "lifecycle": "planned",
+      "retention": "30d"
+    }
+  ]
+}
